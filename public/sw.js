@@ -1,4 +1,4 @@
-const CACHE = "upfit-v2"
+const CACHE = "upfit-v3"
 
 self.addEventListener("install", (event) => {
   event.waitUntil(self.skipWaiting())
@@ -9,7 +9,7 @@ self.addEventListener("activate", (event) => {
     caches
       .keys()
       .then((keys) =>
-        Promise.all(keys.filter((key) => key !== CACHE).map((key) => caches.delete(key))),
+        Promise.all(keys.filter((key) => key !== CACHE && /^(upfit|fitrapp)-v\d+$/.test(key)).map((key) => caches.delete(key))),
       )
       .then(() => self.clients.claim()),
   )
@@ -23,7 +23,7 @@ self.addEventListener("fetch", (event) => {
   }
 
   const isIcon =
-    url.pathname.startsWith("/icon-") || url.pathname === "/apple-touch-icon.png"
+    url.pathname === "/favicon.svg" || url.pathname.startsWith("/icon-") || url.pathname === "/apple-touch-icon.png"
 
   if (!isIcon) return
 
