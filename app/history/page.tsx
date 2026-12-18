@@ -42,7 +42,7 @@ async function HistoryList() {
   const { data, error } = await supabase
     .from("workout_sessions")
     .select(
-      "id, fecha, created_at, duracion_minutos, duracion_segundos, routines(nombre), session_sets(count), session_cardio(count)",
+      "*, routines(nombre), session_sets(count), session_cardio(count)",
     )
     .order("fecha", { ascending: false })
     .order("created_at", { ascending: false })

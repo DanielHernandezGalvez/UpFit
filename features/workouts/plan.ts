@@ -45,7 +45,15 @@ export function formatDuration(seconds: number) {
   return parts.map(n => String(n).padStart(2, "0")).join(":")
 }
 
-export function historyDuration(session: { duracion_segundos: number | null; duracion_minutos: number | null }) {
+export function durationFields(seconds: number, session: object) {
+  const minutes = Math.max(1, Math.round(seconds / 60))
+  // Older installations accept only 1–300 minutes. A new session has a null seconds column after migration.
+  return "duracion_segundos" in session
+    ? { duracion_segundos: seconds, duracion_minutos: minutes }
+    : { duracion_minutos: Math.min(300, minutes) }
+}
+
+export function historyDuration(session: { duracion_segundos?: number | null; duracion_minutos: number | null }) {
   if (session.duracion_segundos != null) return formatDuration(session.duracion_segundos)
   return session.duracion_minutos ? session.duracion_minutos + " min" : null
 }

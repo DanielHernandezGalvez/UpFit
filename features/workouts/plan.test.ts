@@ -4,6 +4,7 @@ import test from "node:test"
 import {
   clampSeries,
   elapsedSeconds,
+  durationFields,
   formatDuration,
   historyDuration,
   isCardioOption,
@@ -50,6 +51,15 @@ test("el historial distingue sesiones antiguas, abiertas y breves", () => {
   assert.equal(historyDuration({ duracion_segundos: null, duracion_minutos: 45 }), "45 min")
   assert.equal(historyDuration({ duracion_segundos: null, duracion_minutos: null }), null)
   assert.equal(historyDuration({ duracion_segundos: 8, duracion_minutos: 1 }), "00:08")
+})
+
+test("guarda el tiempo antes y después de la migración de segundos", () => {
+  assert.deepEqual(durationFields(8, {}), { duracion_minutos: 1 })
+  assert.deepEqual(durationFields(21601, {}), { duracion_minutos: 300 })
+  assert.deepEqual(durationFields(21601, { duracion_segundos: null }), {
+    duracion_minutos: 360, duracion_segundos: 21601,
+  })
+  assert.equal(historyDuration({ duracion_minutos: 45 }), "45 min")
 })
 
 test("accepts the cardio options", () => {

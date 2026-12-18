@@ -29,7 +29,7 @@ export default async function HistoryDetailPage({
 
   const { data: session } = await supabase
     .from("workout_sessions")
-    .select("id, fecha, duracion_minutos, duracion_segundos, routines(nombre)")
+    .select("*, routines(nombre)")
     .eq("id", id)
     .maybeSingle()
 

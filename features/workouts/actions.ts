@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache"
 import { redirect } from "next/navigation"
 
 import { isoDate } from "@/features/dashboard/stats"
-import { elapsedSeconds, isCardioOption } from "@/features/workouts/plan"
+import { durationFields, elapsedSeconds, isCardioOption } from "@/features/workouts/plan"
 import { revalidateUserViews } from "@/lib/revalidate-user"
 import { getRequestAuth } from "@/lib/supabase/request-auth"
 
@@ -214,13 +214,13 @@ export async function finishWorkout(formData: FormData) {
   }
 
   const { data: session } = await supabase.from("workout_sessions")
-    .select("created_at, duracion_minutos").eq("id", sessionId).maybeSingle()
+    .select("*").eq("id", sessionId).maybeSingle()
   if (!session) redirect(`/workout/${sessionId}?aviso=error`)
   if (session.duracion_minutos !== null) redirect(`/history/${sessionId}`)
 
   const seconds = elapsedSeconds(Date.parse(session.created_at), finishedAt)
   const { error } = await supabase.from("workout_sessions")
-    .update({ duracion_segundos: seconds, duracion_minutos: Math.max(1, Math.round(seconds / 60)) })
+    .update(durationFields(seconds, session))
     .eq("id", sessionId)
     .is("duracion_minutos", null)
     .select("id")

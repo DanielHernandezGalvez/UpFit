@@ -25,4 +25,4 @@ Para detener Next usa Ctrl+C en la consola donde lo iniciaste. Para detener los 
 2. Ejecuta `npm run test:db`. Las pruebas SQL crean datos ficticios dentro de una transacción que se revierte al terminar.
 3. Ejecuta `npm run verificar` para las pruebas unitarias, TypeScript y la compilación de Next.js. La compilación descarga Poppins.
 4. Al subir la rama a GitHub, revisa los dos trabajos del flujo Tests y prueba la interfaz antes de integrar los cambios a main. El flujo no publica la aplicación ni aplica migraciones remotas.
-5. Antes de publicar esta versión, aplica en la base de destino la migración pendiente `20261218181500_workout_seconds.sql`. El historial y el cierre de sesión de entrenamiento requieren la columna `duracion_segundos`.
+5. La migración `20261218181500_workout_seconds.sql` activa el historial en segundos. Hasta aplicarla, el esquema anterior guarda minutos redondeados entre 1 y 300.
