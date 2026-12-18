@@ -1,1 +1,1 @@
-export const APP_NAME = "upfit"
+export const APP_NAME = "UpFit"

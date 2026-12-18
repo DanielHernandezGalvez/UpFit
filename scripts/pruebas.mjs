@@ -51,7 +51,7 @@ if (!existing.data.length) {
   await db.from("session_sets").insert({ session_id: session.id, exercise_id: exercises[0], numero_serie: 1, peso: 42.5, repeticiones: 10 }).throwOnError()
 }
 
-console.log("upfit · Pruebas locales · " + site)
+console.log("UpFit · Pruebas locales · " + site)
 const server = spawn(process.execPath, ["node_modules/next/dist/bin/next", "dev", "-H", "127.0.0.1", "-p", "3100"], {
   stdio: "inherit",
   env: {

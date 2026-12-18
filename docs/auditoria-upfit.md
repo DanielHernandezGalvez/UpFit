@@ -1,4 +1,4 @@
-# upfit · Auditoría de rutinas y entrenamiento
+# UpFit · Auditoría de rutinas y entrenamiento
 
 Revisión de código de a02199c y prueba de maquetación en Chrome. El alcance cubre la selección de rutina, la edición, el registro y el cierre de sesión de entrenamiento. No se accedió a cuentas ni a datos de producción. Las observaciones sobre facilidad de uso son hipótesis para validar con los usuarios actuales.
 
