@@ -99,7 +99,7 @@ export function RoutineForm({
   }
 
   return (
-    <form action={formAction} className="flex flex-col gap-6">
+    <form action={formAction} className="flex flex-col gap-6 [&_button]:scroll-mb-44">
       <FormMessage
         error={
           localError ??
@@ -144,7 +144,7 @@ export function RoutineForm({
               >
                 <div className="flex items-center gap-3">
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-base font-medium">{exercise.nombre}</p>
+                    <p className="[overflow-wrap:anywhere] text-base font-medium">{exercise.nombre}</p>
                     <p className="text-sm text-muted-foreground">
                       {exercise.grupo_muscular}
                     </p>
@@ -157,12 +157,12 @@ export function RoutineForm({
                     Quitar
                   </Button>
                 </div>
-                <div className="flex items-center justify-between gap-3">
+                <div className="flex flex-wrap items-center justify-between gap-3">
                   <span className="text-sm text-muted-foreground">Series guía</span>
                   <div className="flex items-center gap-2">
                     <Button
                       type="button"
-                      size="icon-sm"
+                      size="icon"
                       variant="outline"
                       aria-label={`Menos series de ${exercise.nombre}`}
                       onClick={() => changeSeries(exercise.id, -1)}
@@ -174,7 +174,7 @@ export function RoutineForm({
                     </span>
                     <Button
                       type="button"
-                      size="icon-sm"
+                      size="icon"
                       variant="outline"
                       aria-label={`Más series de ${exercise.nombre}`}
                       onClick={() => changeSeries(exercise.id, 1)}
@@ -212,7 +212,7 @@ export function RoutineForm({
               key={group}
               type="button"
               variant={grupo === group ? "default" : "outline"}
-              className="w-full"
+              className="w-full px-2"
               onClick={() => setGrupo(group)}
             >
               {group}
@@ -236,6 +236,7 @@ export function RoutineForm({
         <Input
           value={query}
           onChange={(event) => setQuery(event.target.value)}
+          onKeyDown={e => { if (e.key === "Enter") e.preventDefault() }}
           placeholder="Buscar ejercicio"
           aria-label="Buscar ejercicio"
         />
@@ -256,15 +257,16 @@ export function RoutineForm({
                   <button
                     type="button"
                     onClick={() => toggleExercise(exercise.id)}
-                    className={`flex h-14 w-full items-center justify-between gap-3 rounded-xl border px-4 text-left ${
+                    aria-pressed={added}
+                    className={`flex min-h-14 w-full flex-col items-start justify-center gap-1 py-3 rounded-xl border px-4 text-left ${
                       added ? "border-primary bg-accent" : "border-border bg-background"
                     }`}
                   >
-                    <span className="truncate text-base font-medium">
+                    <span className="[overflow-wrap:anywhere] text-base font-medium">
                       {exercise.nombre}
                     </span>
                     <span className="shrink-0 text-sm text-muted-foreground">
-                      {added ? "Agregado" : exercise.grupo_muscular}
+                      {exercise.grupo_muscular}{added && " · ✓ Agregado"}
                     </span>
                   </button>
                 </li>
@@ -274,9 +276,9 @@ export function RoutineForm({
         )}
       </section>
 
-      <div className="pb-[calc(6.5rem+env(safe-area-inset-bottom))] md:pb-4">
+      <div className="sticky bottom-[calc(5rem+env(safe-area-inset-bottom))] z-20 bg-background/95 py-2 md:bottom-0">
         <Button type="submit" size="touch" className="w-full" disabled={pending}>
-          {pending ? "Guardando..." : "Guardar rutina"}
+          {pending ? "Guardando..." : `Guardar rutina · ${selected.length} ${selected.length === 1 ? "ejercicio" : "ejercicios"}`}
         </Button>
       </div>
     </form>

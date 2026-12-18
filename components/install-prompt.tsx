@@ -1,5 +1,7 @@
 "use client"
 
+import { usePathname } from "next/navigation"
+
 import { useEffect, useState } from "react"
 
 import { Button } from "@/components/ui/button"
@@ -91,7 +93,8 @@ export function InstallPrompt() {
     setOpen(false)
   }
 
-  if (!open) return null
+  const path = usePathname()
+  if (!open || path.startsWith("/workout/") || path.startsWith("/routines/")) return null
 
   return (
     <div className="fixed inset-x-0 bottom-[calc(7.5rem+env(safe-area-inset-bottom))] z-50 px-4 md:bottom-6">
@@ -101,7 +104,7 @@ export function InstallPrompt() {
         className="mx-auto w-full max-w-md rounded-3xl border bg-card p-4 shadow-sm"
       >
         <h2 id="install-title" className="text-lg font-semibold">
-          Instala Fitrapp
+          Instala UpFit
         </h2>
         <p className="mt-1 text-base leading-relaxed text-muted-foreground">
           {ios

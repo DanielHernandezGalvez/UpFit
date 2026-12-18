@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es-MX"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UpFit · Prueba de entrenamiento</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e9eae6;color:#191a17;font:16px/1.4 system-ui,sans-serif;display:flex;justify-content:center;align-items:center;min-height:100dvh;gap:7vw;padding:30px}
+aside{max-width:300px}h1,h2,p{margin:0}h1{font-size:clamp(26px,6vw,32px);letter-spacing:-1.2px;line-height:1.12}h2{font-size:18px;letter-spacing:-.5px}aside h1{font-size:44px;margin:18px 0}aside p{margin:18px 0;color:#53554e}
+main{width:390px;max-width:100%;background:#f8f9f6;border-radius:36px;box-shadow:0 16px 60px #18221718;overflow-wrap:anywhere;padding:20px;min-height:740px;display:flex;flex-direction:column;gap:16px}
+header,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+strong{font-size:23px;font-style:italic;font-weight:900;letter-spacing:-1px}strong:before{content:"";display:inline-block;width:20px;height:17px;background:linear-gradient(90deg,#ffcf02 40%,transparent 40% 55%,#ffcf02 55%);transform:skew(-20deg);margin-right:6px}
+small,.sub{color:#5b6058;font-size:14px;display:block}small{font-size:12px;letter-spacing:1px;font-weight:750;text-transform:uppercase;margin-bottom:6px}
+button,input{font:inherit;color:inherit;min-width:0;max-width:100%;border:0;background:none;border-radius:14px;min-height:46px;font-weight:650}button{cursor:pointer;padding:8px 12px}button:hover{filter:brightness(.95);background-color:#e9ebe4}button:active{transform:scale(.98)}:focus-visible{outline:3px solid #135eb6}
+.primary,.primary:hover{background:#ffd529;width:100%;min-height:54px}.secondary{border:1px solid #d5d8d0;width:100%}
+section{border-radius:22px;background:white;padding:16px;border:1px solid #e4e6de;display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.dark{background:#20221f;color:white;padding:20px}.dark .sub,.dark small{color:#d6d9d2}.dark h1{font-size:30px}
+.bars{display:flex;gap:5px;margin-top:10px}.bars i{height:6px;border-radius:4px;background:#dfe2da;flex:1}.bars .done{background:#232521}.bars .active{background:#ffcc00}
+.line{display:grid;align-items:center;grid-template-columns:minmax(0,1fr) 46px minmax(92px,1fr) 46px;gap:4px}.line button{background:#eff1ec;font-size:22px;padding:4px}.line input{text-align:center;font-size:21px;font-weight:750;width:100%;padding:0}.line label{font-size:14px;font-weight:600}
+.entry{display:flex;text-align:left;align-items:center;gap:10px;width:100%;padding:8px 0;flex-wrap:wrap}.entry b{flex:1;min-width:75px}.entry em{font-style:normal;color:#226b4b;background:#e1f5e9;border-radius:50%;width:30px;line-height:30px;text-align:center}.entry span{color:#545a52;font-size:14px}
+footer{margin-top:auto;font-size:13px;color:#545a52;justify-content:center}aside button{border:1px solid #bbbbb3}
+@media(max-width:760px){aside{display:none}body{display:block;padding:0;background:#f8f9f6}main{width:100%;max-width:480px;margin:auto;min-height:100dvh;border-radius:0;box-shadow:none;padding:16px}}
+@media(max-width:359px){section{padding:11px}.line{grid-template-columns:46px 1fr 46px}.line label{grid-column:1/-1}}
+</style>
+<aside><strong>UpFit</strong><h1>Una serie a la vez.</h1><p>Prueba el registro con una mano. Ajusta el peso, guarda una serie y toca el resultado para corregirlo.</p><p>También puedes cambiar de ejercicio o terminar antes de completar la rutina.</p><button onclick="location.reload()">Reiniciar ejemplo</button></aside>
+<main id="app"></main>
+<script>
+const app=document.querySelector('main'),names=['Press de banca con barra','Press inclinado con mancuernas','Extensión de tríceps por encima de la cabeza con cuerda'],last=[[42.5,10],[17.5,12],[12,15]]
+let sets=[[[42.5,10]],[],[]],idx=0,edit=-1
+const total=()=>sets.reduce((a,x)=>a+x.length,0)
+function screen(html){
+ app.innerHTML=html+'<footer>Prototipo · Datos de ejemplo sin guardar</footer>'
+ window.scrollTo(0,0)
+}
+function home(){
+ screen(`<header><strong>UpFit</strong><span class="sub">Solo en este teléfono</span></header>
+ <h1>Hoy</h1><section class="dark"><small>Tu rutina · Empuje</small><h1>Pecho y tríceps</h1><p class="sub">3 ejercicios · ${total()} de 9 series</p><button class="primary" onclick="work(idx)">${total()?'Continuar':'Empezar'} entrenamiento →</button></section>
+ <h2>Ejercicios</h2><section>${names.map((n,i)=>`<button class="entry" onclick="work(${i})"><b>${n}</b><span>${sets[i].length} de 3 ›</span></button>`).join('')}</section>
+ <p class="sub">En el plan gratuito, si borras la app o pierdes el teléfono, puedes perder tu historial.</p>`)
+}
+function work(i,e=-1){
+ idx=i;edit=e
+ const log=sets[i],v=log[e]||log.at(-1)||last[i],complete=log.length>=3&&e<0,next=sets.findIndex((x,j)=>j!==i&&x.length<3)
+ screen(`<header><button onclick="home()">‹ Rutina</button><button onclick="summary()">Finalizar</button></header>
+ <div><small>Pecho y tríceps · ${i+1} de 3</small><h1>${names[i]}</h1><div class="bars">${sets.map((x,j)=>'<i class="'+(x.length>=3?'done':i===j?'active':'')+'"></i>').join('')}</div></div>
+ <p class="sub">Última sesión · ${last[i][0]} kg × ${last[i][1]} reps</p>
+ ${complete?`<section><h2>✓ Ejercicio completo</h2><button class="primary" onclick="${next<0?'summary()':'work('+next+')'}">${next<0?'Ver resumen':'Siguiente ejercicio →'}</button></section>`:
+ `<section><h2>${e<0?'Serie '+(log.length+1)+' de 3':'Editar serie '+(e+1)}</h2>
+ ${['Peso (kg)','Reps'].map((label,k)=>`<div class="line"><label for="v${k}">${label}</label><button aria-label="Restar ${label}" onclick="step(${k},-1)">−</button><input id="v${k}" inputmode="${k?'numeric':'decimal'}" value="${v[k]}" onfocus="this.select()"><button aria-label="Sumar ${label}" onclick="step(${k},1)">+</button></div>`).join('')}
+ <div role="alert" hidden></div><button class="primary" onclick="save()">${e<0?'Registrar serie':'Guardar cambios'}</button>${e<0?'':'<button onclick="work(idx)">Cancelar</button>'}</section>`}
+ <section><h2>Series registradas</h2>${log.map(([w,r],j)=>`<button class="entry" onclick="work(idx,${j})"><em>✓</em><b>${j+1}. &nbsp;${w} kg × ${r}</b><span>Editar ›</span></button>`).join('')||'<p class="sub">Aquí aparecerá tu primera serie.</p>'}</section>
+ <button class="secondary" onclick="home()">Ver todos los ejercicios</button>`)
+}
+function field(k){return document.getElementById('v'+k)}
+function read(k){const s=field(k).value.trim().replace(',','.');return /^\d+(\.\d{1,2})?$/.test(s)?Number(s):NaN}
+function step(k,d){field(k).value=Math.min(k?999:9999.99,Math.max(k,Math.round(((read(k)||0)+d)*100)/100))}
+function save(){
+ const w=read(0),r=read(1)
+ if(!(w>=0&&w<=9999.99&&Number.isInteger(r)&&r>=1&&r<=999)){
+ const msg=document.querySelector('[role=alert]');msg.hidden=false;msg.textContent='Usa de 0 a 9999.99 kg y de 1 a 999 repeticiones enteras.';return}
+ const log=sets[idx];log[edit<0?log.length:edit]=[w,r];work(idx)
+}
+function summary(){
+ screen(`<header><strong>UpFit</strong></header><h1>Resumen de sesión</h1><section class="dark"><small>Pecho y tríceps</small><h1>${total()} de 9 series</h1><p>${sets.flat().reduce((a,[w,r])=>a+w*r,0).toLocaleString('es-MX')} kg de volumen</p></section>
+ <section>${names.map((n,i)=>`<div><b>${n}</b><span class="sub">${sets[i].length} de 3 series</span></div>`).join('')}</section>
+ <button class="primary" onclick="screen('<strong>UpFit</strong><h1>Sesión terminada</h1><p>Completaste '+total()+' series.</p><button class=primary onclick=location.reload()>Reiniciar ejemplo</button>')">Confirmar y terminar</button>
+ <button onclick="work(idx)">Volver a entrenar</button>`)
+}
+work(0)
+</script></html>

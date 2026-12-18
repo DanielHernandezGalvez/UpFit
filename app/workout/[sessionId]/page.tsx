@@ -1,8 +1,6 @@
 import { redirect } from "next/navigation"
 
-import { ExerciseLogger } from "@/features/workouts/exercise-logger"
-import { SessionExtras } from "@/features/workouts/session-extras"
-import { formatSessionDate } from "@/features/history/format"
+import { TrainingSession } from "@/features/workouts/training-session"
 import { isMuscleGroup } from "@/features/routines/muscle-groups"
 import { getRequestAuth } from "@/lib/supabase/request-auth"
 
@@ -45,13 +43,15 @@ export default async function WorkoutSessionPage({
 
   const { data: session } = await supabase
     .from("workout_sessions")
-    .select("id, fecha, created_at, routine_id, routines(nombre)")
+    .select("id, fecha, created_at, duracion_minutos, routine_id, routines(nombre)")
     .eq("id", sessionId)
     .maybeSingle()
 
   if (!session) {
     redirect("/workout")
   }
+
+  if (session.duracion_minutos !== null) redirect(`/history/${sessionId}`)
 
   const routine = one(session.routines as RoutineEmbed)
   const { data: sessionPlan } = await supabase
@@ -135,54 +135,26 @@ export default async function WorkoutSessionPage({
   }
 
   return (
-    <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col gap-4 px-4 pt-8 pb-[calc(7.5rem+env(safe-area-inset-bottom))] md:max-w-3xl md:pb-10">
-      <header className="space-y-1">
-        <p className="text-sm font-medium tracking-wide text-muted-foreground uppercase">
-          {formatSessionDate(session.fecha)}
-        </p>
-        <h1 className="text-3xl font-semibold tracking-tight">
-          {routine?.nombre ?? "Entrenamiento"}
-        </h1>
-        {aviso === "repetido" ? (
-          <p className="text-sm text-destructive">Ese ejercicio ya está en la rutina.</p>
-        ) : null}
-      </header>
-
-      {exercises.length === 0 ? (
-        <p className="text-base leading-relaxed text-muted-foreground">
-          Esta rutina no tiene ejercicios. Agrégalos antes de anotar series.
-        </p>
-      ) : (
-        exercises.map((exercise) => {
-          const logged = sets
-            .filter((set) => set.exercise_id === exercise.id)
-            .map((set) => ({
-              numero_serie: set.numero_serie,
-              peso: Number(set.peso),
-              repeticiones: set.repeticiones,
-            }))
-          return (
-            <ExerciseLogger
-              key={`${exercise.orden}-${exercise.id}`}
-              sessionId={session.id}
-              exerciseId={exercise.id}
-              orden={exercise.orden}
-              nombre={exercise.nombre}
-              grupo={exercise.grupo}
-              sets={logged}
-              seriesObjetivo={exercise.seriesObjetivo}
-              previousSets={previousByExercise.get(exercise.id) ?? []}
-              catalog={catalog}
-              canChange={Boolean(sessionPlan?.length)}
-            />
-          )
-        })
-      )}
-
-      <SessionExtras
-        sessionId={session.id}
+    <main className="mx-auto min-h-dvh w-full max-w-md px-4 pt-5 pb-16 md:max-w-4xl">
+      {aviso === "cardio" && <p role="alert">No se pudo guardar el cardio. Inténtalo de nuevo.</p>}
+      {aviso === "error" && <p role="alert">No pudimos comprobar tus registros. Intenta finalizar de nuevo.</p>}
+      {aviso === "repetido" && <p role="alert">Ese ejercicio ya está en la rutina.</p>}
+      <TrainingSession
+        key={sessionId}
+        title={routine?.nombre ?? "Entrenamiento"}
+        sessionId={sessionId}
         createdAt={session.created_at}
         cardio={cardioRows ?? []}
+        catalog={sessionPlan?.length ? catalog : []}
+        exercises={exercises.map(exercise => ({
+          ...exercise,
+          previousSets: previousByExercise.get(exercise.id) ?? [],
+          sets: sets.filter(set => set.exercise_id === exercise.id).map(set => ({
+            numero_serie: set.numero_serie,
+            peso: Number(set.peso),
+            repeticiones: set.repeticiones,
+          })),
+        }))}
       />
     </main>
   )

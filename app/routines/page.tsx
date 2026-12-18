@@ -1,3 +1,5 @@
+import { ActiveSession } from "@/features/workouts/active-session"
+import { StartRoutineList } from "@/features/workouts/start-routine-list"
 import Link from "next/link"
 import { redirect } from "next/navigation"
 
@@ -29,17 +31,7 @@ export default async function RoutinesPage() {
         <h1 className="text-3xl font-semibold tracking-tight">Rutinas</h1>
       </header>
 
-      <Button
-        nativeButton={false}
-        render={<Link href="/datos" />}
-        variant="outline"
-        size="touch"
-        className="w-full"
-      >
-        Generar con tus datos
-      </Button>
-
-      <ImportRoutineForm />
+      <ActiveSession />
 
       {!routines?.length ? (
         <p className="text-base leading-relaxed text-muted-foreground">
@@ -56,20 +48,24 @@ export default async function RoutinesPage() {
               <li key={routine.id}>
                 <div className="flex flex-col gap-3 rounded-3xl border bg-card px-4 py-4 shadow-sm">
                   <Link href={`/routines/${routine.id}`} className="flex min-h-12 items-center justify-between gap-3">
-                    <span className="truncate text-base font-medium">
+                    <span className="[overflow-wrap:anywhere] text-base font-medium">
                       {routine.nombre}
                     </span>
                     <span className="shrink-0 text-sm text-muted-foreground">
                       {detail}
                     </span>
                   </Link>
-                  <ShareRoutineButton routineId={routine.id} />
-                  {canPublish ? (
-                    <PublishRoutineButton
-                      routineId={routine.id}
-                      published={publishedIds.has(routine.id)}
-                    />
-                  ) : null}
+                  {count > 0 && <StartRoutineList routines={[routine]} compact />}
+                  <details>
+                    <summary className="cursor-pointer py-3 text-sm font-medium">{canPublish ? "Compartir y publicar" : "Compartir"}</summary>
+                    <ShareRoutineButton routineId={routine.id} />
+                    {canPublish ? (
+                      <PublishRoutineButton
+                        routineId={routine.id}
+                        published={publishedIds.has(routine.id)}
+                      />
+                    ) : null}
+                  </details>
                 </div>
               </li>
             )
@@ -85,6 +81,20 @@ export default async function RoutinesPage() {
       >
         Crear rutina
       </Button>
+      <Button
+        nativeButton={false}
+        render={<Link href="/datos" />}
+        variant="outline"
+        size="touch"
+        className="w-full"
+      >
+        Generar con tus datos
+      </Button>
+
+      <details>
+        <summary className="cursor-pointer py-3">Importar con código</summary>
+        <ImportRoutineForm />
+      </details>
     </main>
   )
 }

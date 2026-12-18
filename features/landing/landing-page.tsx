@@ -1,3 +1,4 @@
+import { Brand } from "@/components/brand"
 import Link from "next/link"
 import {
   ArrowRight,
@@ -36,10 +37,7 @@ export function LandingPage() {
     <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col px-4 pb-10 md:max-w-5xl md:px-6">
       <header className="flex items-center justify-between py-5">
         <Link href="/" className="flex items-center gap-2">
-          <span className="flex size-9 items-center justify-center rounded-xl bg-primary text-primary-foreground">
-            <Dumbbell className="size-5" strokeWidth={2.4} />
-          </span>
-          <span className="text-lg font-semibold tracking-tight">Fitrapp</span>
+          <Brand />
         </Link>
         <Link
           href="/auth/login"
@@ -58,10 +56,9 @@ export function LandingPage() {
             App web instalable · Sin descargas
           </span>
 
-          <h1 className="mt-5 text-[2.6rem] leading-[1.05] font-semibold tracking-tight text-balance md:text-6xl">
-            Anota cada serie.{" "}
-            <span className="relative isolate whitespace-nowrap">
-              <span className="absolute inset-x-[-0.12em] top-[58%] bottom-[0.02em] -z-10 rounded-sm bg-primary" />
+          <h1 className="mt-5 text-[clamp(2rem,9vw,2.6rem)] leading-[1.05] font-semibold tracking-tight text-balance md:text-5xl lg:text-6xl">
+            Anota cada serie.<br />
+            <span className="box-decoration-clone bg-[linear-gradient(transparent_60%,#ffd529_60%)]">
               Rompe tus marcas.
             </span>
           </h1>
@@ -72,7 +69,7 @@ export function LandingPage() {
             cálculo.
           </p>
 
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <Link
               href="/auth/sign-up"
               className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-primary px-6 text-base font-medium text-primary-foreground sm:w-auto sm:min-w-52"
@@ -103,13 +100,11 @@ export function LandingPage() {
         </div>
 
         <div className="relative mx-auto w-[16.5rem] sm:w-[18rem]" aria-hidden="true">
-          <div className="absolute -inset-8 -z-10 rounded-full bg-[radial-gradient(closest-side,oklch(0.93_0.09_95),transparent)] opacity-80" />
+          <div className="absolute -inset-3 -z-10 rounded-full bg-[radial-gradient(closest-side,oklch(0.93_0.09_95),transparent)] opacity-80" />
           <div className="rounded-[2.5rem] border-[10px] border-foreground bg-background p-3 shadow-[0_30px_60px_-20px_oklch(0.2_0_0/0.35)]">
             <div className="mx-auto mb-3 h-1.5 w-16 rounded-full bg-foreground/10" />
-            <p className="text-[10px] font-medium tracking-[0.14em] text-muted-foreground uppercase">
-              Fitrapp
-            </p>
-            <p className="text-lg font-semibold tracking-tight">Hola, atleta</p>
+            <Brand />
+            <div className="mt-3 rounded-2xl bg-foreground p-3 text-sm font-semibold text-white">Pecho y tríceps<div className="mt-2 rounded-xl bg-primary p-2 text-center text-xs text-foreground">Continuar entrenamiento →</div></div>
 
             <div className="mt-3 rounded-2xl border bg-card p-3 shadow-sm">
               <div className="flex items-center justify-between">
@@ -170,21 +165,8 @@ export function LandingPage() {
                 ))}
               </ol>
             </div>
-
-            <div className="mt-3 flex h-10 items-center justify-center rounded-full bg-primary text-xs font-semibold text-primary-foreground">
-              Iniciar rutina
-            </div>
           </div>
 
-          <div className="absolute -left-4 top-24 hidden -rotate-4 items-center gap-2 rounded-2xl border bg-card px-3 py-2 shadow-sm sm:flex md:-left-10">
-            <span className="flex size-8 items-center justify-center rounded-full bg-primary text-primary-foreground">
-              <Trophy className="size-4" />
-            </span>
-            <span className="text-xs leading-tight">
-              <span className="block font-semibold">¡Nueva marca!</span>
-              <span className="block text-muted-foreground">Press banca · 85 kg</span>
-            </span>
-          </div>
         </div>
       </section>
 
@@ -289,7 +271,7 @@ export function LandingPage() {
             ],
             [
               "Anota cada serie",
-              "Ajusta peso y repeticiones con + y −, toca Agregar serie y listo. Se guarda al instante.",
+              "Escribe el peso y las repeticiones o usa + y −. Toca Registrar serie para guardar.",
             ],
             [
               "Mira tu progreso",
@@ -315,7 +297,7 @@ export function LandingPage() {
               Instálala como una app de verdad
             </h2>
             <p className="mt-3 text-base leading-relaxed text-muted-foreground">
-              Fitrapp es una PWA: queda en tu pantalla de inicio, se abre sin la barra
+              UpFit es una PWA: queda en tu pantalla de inicio, se abre sin la barra
               del navegador y no necesitas tienda de apps.
             </p>
           </div>
@@ -371,10 +353,7 @@ export function LandingPage() {
 
       <footer className="flex items-center justify-between border-t pt-6 text-sm text-muted-foreground">
         <span className="flex items-center gap-2 font-medium text-foreground">
-          <span className="flex size-6 items-center justify-center rounded-md bg-primary text-primary-foreground">
-            <Dumbbell className="size-3.5" strokeWidth={2.4} />
-          </span>
-          Fitrapp
+          <Brand />
         </span>
         <span>Hecho para entrenar</span>
       </footer>

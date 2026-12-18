@@ -3,7 +3,9 @@ import test from "node:test"
 
 import {
   clampSeries,
-  elapsedMinutes,
+  elapsedSeconds,
+  formatDuration,
+  historyDuration,
   isCardioOption,
   parseExercisePlan,
   suggestionForSet,
@@ -35,10 +37,19 @@ test("uses the matching set from last time, then the last one", () => {
   assert.equal(suggestionForSet([], 0), null)
 })
 
-test("elapsed routine time stays between 1 and 300 minutes", () => {
-  assert.equal(elapsedMinutes(0, 10 * 60000), 10)
-  assert.equal(elapsedMinutes(0, 0), 1)
-  assert.equal(elapsedMinutes(0, 400 * 60000), 300)
+test("el cronómetro conserva segundos al reanudar y supera las cinco horas", () => {
+  assert.equal(elapsedSeconds(5000, 4999), 0)
+  assert.equal(elapsedSeconds(5000, 65999), 60)
+  assert.equal(formatDuration(0), "00:00")
+  assert.equal(formatDuration(3599), "59:59")
+  assert.equal(formatDuration(3600), "01:00:00")
+  assert.equal(formatDuration(elapsedSeconds(0, 21601000)), "06:00:01")
+})
+
+test("el historial distingue sesiones antiguas, abiertas y breves", () => {
+  assert.equal(historyDuration({ duracion_segundos: null, duracion_minutos: 45 }), "45 min")
+  assert.equal(historyDuration({ duracion_segundos: null, duracion_minutos: null }), null)
+  assert.equal(historyDuration({ duracion_segundos: 8, duracion_minutos: 1 }), "00:08")
 })
 
 test("accepts the cardio options", () => {

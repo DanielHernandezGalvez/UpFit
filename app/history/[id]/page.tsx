@@ -1,3 +1,4 @@
+import { historyDuration } from "@/features/workouts/plan"
 import Link from "next/link"
 import { redirect } from "next/navigation"
 
@@ -28,7 +29,7 @@ export default async function HistoryDetailPage({
 
   const { data: session } = await supabase
     .from("workout_sessions")
-    .select("id, fecha, duracion_minutos, routines(nombre)")
+    .select("id, fecha, duracion_minutos, duracion_segundos, routines(nombre)")
     .eq("id", id)
     .maybeSingle()
 
@@ -91,7 +92,7 @@ export default async function HistoryDetailPage({
         </h1>
         <p className="text-base text-muted-foreground">
           {formatSessionDate(session.fecha)}
-          {session.duracion_minutos ? ` · ${session.duracion_minutos} min` : ""}
+          {historyDuration(session) ? ` · ${historyDuration(session)}` : ""}
         </p>
       </header>
 

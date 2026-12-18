@@ -55,13 +55,13 @@
 */
 :root {
   color-scheme: light;
-  --background: oklch(0.985 0 0);
-  --foreground: oklch(0.2 0 0);
+  --background: #f8f9f6;
+  --foreground: #191a17;
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.2 0 0);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.2 0 0);
-  --primary: oklch(0.86 0.18 95);
+  --primary: #ffd529;
   --primary-foreground: oklch(0.2 0 0);
   --secondary: oklch(0.96 0 0);
   --secondary-foreground: oklch(0.25 0 0);
@@ -92,6 +92,10 @@
 @layer base {
   * {
     @apply border-border outline-ring/50;
+  }
+
+  button:not(:disabled), summary {
+    cursor: pointer;
   }
 
   body {

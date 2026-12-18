@@ -1,4 +1,4 @@
-const CACHE = "fitrapp-v1"
+const CACHE = "upfit-v2"
 
 self.addEventListener("install", (event) => {
   event.waitUntil(self.skipWaiting())

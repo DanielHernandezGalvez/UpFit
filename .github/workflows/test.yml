@@ -3,6 +3,10 @@ name: Tests
 on:
   push:
   pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   test:
@@ -13,5 +17,20 @@ jobs:
         with:
           node-version: 24
       - run: corepack pnpm install --frozen-lockfile
-      - run: corepack pnpm test
-      - run: corepack pnpm exec tsc --noEmit
+      - run: npm run verificar
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: http://127.0.0.1:54321
+          NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: solo-compilacion
+          NEXT_PUBLIC_SITE_URL: http://127.0.0.1:3100
+
+  database:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Aplicar migraciones en una base temporal
+        run: npx --yes supabase@2.122.1 db start
+      - run: npm run test:db

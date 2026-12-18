@@ -1,3 +1,4 @@
+import { ActiveSession } from "@/features/workouts/active-session"
 import Link from "next/link"
 import { redirect } from "next/navigation"
 
@@ -22,6 +23,7 @@ export default async function WorkoutPage() {
       <header className="space-y-2">
         <h1 className="text-3xl font-semibold tracking-tight">Iniciar rutina</h1>
       </header>
+      <ActiveSession />
 
       {!routines?.length ? (
         <p className="text-base leading-relaxed text-muted-foreground">

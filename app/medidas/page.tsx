@@ -1,3 +1,4 @@
+import { getDashboard } from "@/features/dashboard/get-dashboard"
 import { redirect } from "next/navigation"
 
 import { MeasurementForm } from "@/features/measurements/measurement-form"
@@ -28,18 +29,28 @@ export default async function MeasurementsPage() {
 
   if (!user) redirect("/auth/login")
 
-  const { data } = await supabase
+  const [dashboard, { data }] = await Promise.all([
+    getDashboard(),
+    supabase
     .from("body_measurements")
     .select("id, fecha, peso, cintura, pecho, cadera, brazo, muslo")
     .order("fecha", { ascending: false })
-    .limit(30)
+    .limit(30),
+  ])
 
   const records = (data ?? []) as Measurement[]
 
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col gap-6 px-4 pt-8 pb-[calc(7.5rem+env(safe-area-inset-bottom))] md:max-w-3xl md:pb-10">
       <header className="space-y-2">
-        <h1 className="text-3xl font-semibold tracking-tight">Peso y medidas</h1>
+        <h1 className="text-3xl font-semibold tracking-tight">Progreso</h1>
+        {dashboard && !("unavailable" in dashboard) && (
+          <div className="my-5 grid grid-cols-2 gap-3 rounded-3xl bg-foreground p-5 text-background">
+            <p><strong className="block text-3xl text-primary">{dashboard.trainingDays}</strong> Días en los últimos 7</p>
+            <p><strong className="block text-3xl text-primary">{dashboard.trainingDaysThisYear}</strong> Días en {dashboard.year}</p>
+          </div>
+        )}
+        <h2 className="text-xl font-semibold">Peso y medidas</h2>
         <p className="text-base leading-relaxed text-muted-foreground">
           Opcional. Escribe solo lo que quieras seguir.
         </p>

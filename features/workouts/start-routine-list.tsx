@@ -8,7 +8,9 @@ import { startWorkout } from "@/features/workouts/actions"
 
 export function StartRoutineList({
   routines,
+  compact = false,
 }: {
+  compact?: boolean
   routines: { id: string; nombre: string }[]
 }) {
   const [fecha, setFecha] = useState("")
@@ -27,10 +29,11 @@ export function StartRoutineList({
             <Button
               type="submit"
               size="touch"
+              variant={compact ? "outline" : "default"}
               className="w-full"
               disabled={!fecha}
             >
-              {routine.nombre}
+              {compact ? "Iniciar rutina →" : routine.nombre}
             </Button>
           </form>
         </li>

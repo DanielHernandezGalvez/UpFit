@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache"
 import { redirect } from "next/navigation"
 
 import { isoDate } from "@/features/dashboard/stats"
-import { isCardioOption } from "@/features/workouts/plan"
+import { elapsedSeconds, isCardioOption } from "@/features/workouts/plan"
 import { revalidateUserViews } from "@/lib/revalidate-user"
 import { getRequestAuth } from "@/lib/supabase/request-auth"
 
@@ -69,6 +69,7 @@ export async function startWorkout(formData: FormData) {
     )
   }
 
+  revalidatePath("/", "layout")
   redirect(`/workout/${data.id}`)
 }
 
@@ -183,6 +184,7 @@ export async function updateSet(input: {
 }
 
 export async function finishWorkout(formData: FormData) {
+  const finishedAt = Date.now()
   const sessionId = String(formData.get("sessionId") ?? "")
 
   if (!UUID_PATTERN.test(sessionId)) {
@@ -202,19 +204,28 @@ export async function finishWorkout(formData: FormData) {
     .eq("session_id", sessionId)
     .limit(1)
 
+  if (!sets || !cardio) redirect(`/workout/${sessionId}?aviso=error`)
+  revalidatePath("/", "layout")
   if (!sets?.length && !cardio?.length) {
-    await supabase.from("workout_sessions").delete().eq("id", sessionId)
+    const { error } = await supabase.from("workout_sessions").delete().eq("id", sessionId)
+    if (error) redirect(`/workout/${sessionId}?aviso=error`)
     revalidateUserViews(user.id)
     redirect("/")
   }
 
-  const duracion = Number(formData.get("duracionMinutos"))
-  if (Number.isInteger(duracion) && duracion >= 1 && duracion <= 300) {
-    await supabase
-      .from("workout_sessions")
-      .update({ duracion_minutos: duracion })
-      .eq("id", sessionId)
-  }
+  const { data: session } = await supabase.from("workout_sessions")
+    .select("created_at, duracion_minutos").eq("id", sessionId).maybeSingle()
+  if (!session) redirect(`/workout/${sessionId}?aviso=error`)
+  if (session.duracion_minutos !== null) redirect(`/history/${sessionId}`)
+
+  const seconds = elapsedSeconds(Date.parse(session.created_at), finishedAt)
+  const { error } = await supabase.from("workout_sessions")
+    .update({ duracion_segundos: seconds, duracion_minutos: Math.max(1, Math.round(seconds / 60)) })
+    .eq("id", sessionId)
+    .is("duracion_minutos", null)
+    .select("id")
+    .single()
+  if (error) redirect(`/workout/${sessionId}?aviso=error`)
 
   revalidatePath("/")
   revalidatePath("/history")
@@ -284,12 +295,11 @@ export async function addCardio(formData: FormData) {
   }
 
   const { supabase } = await requireUser()
-  await supabase.from("session_cardio").insert({
+  const { error } = await supabase.from("session_cardio").insert({
     session_id: sessionId,
     tipo,
     minutos,
   })
-
+  if (error) redirect(`/workout/${sessionId}?aviso=cardio`)
   revalidatePath(`/workout/${sessionId}`)
-  redirect(`/workout/${sessionId}`)
 }

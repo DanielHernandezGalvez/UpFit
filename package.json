@@ -4,7 +4,10 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "pruebas": "node scripts/pruebas.mjs",
     "build": "next build",
+    "verificar": "npm test && tsc --noEmit && npm run build",
+    "test:db": "npx --yes supabase@2.122.1 test db --local",
     "start": "next start",
     "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --experimental-strip-types --test --test-reporter spec \"features/**/*.test.ts\" \"lib/**/*.test.ts\""
   },

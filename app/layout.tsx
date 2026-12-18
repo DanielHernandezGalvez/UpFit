@@ -1,3 +1,4 @@
+import { getActiveSession } from "@/features/workouts/active-session"
 import type { Metadata, Viewport } from "next"
 import { Poppins } from "next/font/google"
 
@@ -10,21 +11,21 @@ import "./globals.css"
 
 const poppins = Poppins({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "500", "600", "700", "900"],
   variable: "--font-poppins",
   display: "swap",
 })
 
 export const metadata: Metadata = {
-  applicationName: "Fitrapp",
+  applicationName: "UpFit",
   title: {
-    default: "Fitrapp",
-    template: "%s · Fitrapp",
+    default: "UpFit",
+    template: "%s · UpFit",
   },
   description: "Registra tus entrenamientos y sigue tu progreso en el gym.",
   appleWebApp: {
     capable: true,
-    title: "Fitrapp",
+    title: "UpFit",
     statusBarStyle: "default",
   },
   icons: {
@@ -39,6 +40,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
+  interactiveWidget: "resizes-content",
   themeColor: "#ffffff",
   colorScheme: "light",
 }
@@ -60,7 +62,10 @@ export default async function RootLayout({
   return (
     <html lang="es" className={poppins.variable}>
       <body className="min-h-dvh bg-background font-sans text-foreground antialiased">
-        {signedIn ? <AppNav /> : null}
+        {process.env.UPFIT_LOCAL === "1" && (
+          <div className="bg-foreground px-3 py-1 text-center text-xs text-white">UpFit · Pruebas locales · Datos de ejemplo</div>
+        )}
+        {signedIn ? <AppNav activeId={(await getActiveSession())?.id} /> : null}
         {children}
         <InstallPrompt />
         <PwaRegister />

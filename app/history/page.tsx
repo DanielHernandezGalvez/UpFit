@@ -1,3 +1,4 @@
+import { historyDuration } from "@/features/workouts/plan"
 import { Suspense } from "react"
 import Link from "next/link"
 import { redirect } from "next/navigation"
@@ -41,7 +42,7 @@ async function HistoryList() {
   const { data, error } = await supabase
     .from("workout_sessions")
     .select(
-      "id, fecha, created_at, duracion_minutos, routines(nombre), session_sets(count), session_cardio(count)",
+      "id, fecha, created_at, duracion_minutos, duracion_segundos, routines(nombre), session_sets(count), session_cardio(count)",
     )
     .order("fecha", { ascending: false })
     .order("created_at", { ascending: false })
@@ -74,7 +75,7 @@ async function HistoryList() {
             const count = embeddedCount(session.session_sets)
             const detail = [
               count === 1 ? "1 serie" : count > 1 ? `${count} series` : null,
-              session.duracion_minutos ? `${session.duracion_minutos} min` : null,
+              historyDuration(session),
               count === 0 ? "Cardio" : null,
             ]
               .filter(Boolean)

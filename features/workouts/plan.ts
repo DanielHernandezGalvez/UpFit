@@ -34,10 +34,20 @@ export function suggestionForSet(
   return previous[loggedCount] ?? previous[previous.length - 1]
 }
 
-export function elapsedMinutes(createdAtMs: number, nowMs: number) {
-  const minutes = Math.round((nowMs - createdAtMs) / 60000)
-  if (!Number.isFinite(minutes) || minutes < 1) return 1
-  return Math.min(300, minutes)
+export function elapsedSeconds(createdAtMs: number, nowMs: number) {
+  const seconds = Math.floor((nowMs - createdAtMs) / 1000)
+  return Number.isFinite(seconds) ? Math.max(0, seconds) : 0
+}
+
+export function formatDuration(seconds: number) {
+  const parts = [Math.floor(seconds / 60) % 60, seconds % 60]
+  if (seconds >= 3600) parts.unshift(Math.floor(seconds / 3600))
+  return parts.map(n => String(n).padStart(2, "0")).join(":")
+}
+
+export function historyDuration(session: { duracion_segundos: number | null; duracion_minutos: number | null }) {
+  if (session.duracion_segundos != null) return formatDuration(session.duracion_segundos)
+  return session.duracion_minutos ? session.duracion_minutos + " min" : null
 }
 
 export const CARDIO_OPTIONS = [

@@ -11,12 +11,12 @@ import { FormMessage } from "@/features/auth/form-message"
 import type { AuthFormState } from "@/features/auth/types"
 import { useAuthRedirect } from "@/features/auth/use-auth-redirect"
 
-export function LoginForm({ initialError }: { initialError?: string }) {
+export function LoginForm({ initialError, demo }: { initialError?: string; demo?: { email?: string; password?: string } }) {
   const [state, formAction, pending] = useActionState<AuthFormState, FormData>(
     login,
     null,
   )
-  const [email, setEmail] = useState("")
+  const [email, setEmail] = useState(demo?.email ?? "")
   useAuthRedirect(state)
   const error = state ? state.error : initialError
 
@@ -42,6 +42,7 @@ export function LoginForm({ initialError }: { initialError?: string }) {
           id="password"
           name="password"
           type="password"
+          defaultValue={demo?.password}
           autoComplete="current-password"
           minLength={6}
           required

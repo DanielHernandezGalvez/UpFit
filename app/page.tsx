@@ -1,3 +1,5 @@
+import { ActiveSession } from "@/features/workouts/active-session"
+import { Brand } from "@/components/brand"
 import { Suspense } from "react"
 import { Check, Flame, LogOut, Trophy } from "lucide-react"
 
@@ -69,9 +71,7 @@ async function HomeContent() {
           {initials(dashboard.nombre)}
         </span>
         <div className="min-w-0 flex-1">
-          <p className="text-xs font-medium tracking-[0.14em] text-muted-foreground uppercase">
-            Fitrapp
-          </p>
+          <Brand />
           <h1 className="truncate text-2xl font-semibold tracking-tight">
             Hola, {dashboard.nombre}
           </h1>
@@ -86,6 +86,7 @@ async function HomeContent() {
           </button>
         </form>
       </header>
+      <ActiveSession home />
 
       <section className="mt-6 rounded-3xl border bg-card p-4 shadow-sm">
         <div className="flex items-center justify-between gap-3">

@@ -7,9 +7,9 @@ import { CalendarDays, Dumbbell, House, Play, Scale } from "lucide-react"
 const items = [
   { href: "/", label: "Inicio", icon: House },
   { href: "/routines", label: "Rutinas", icon: Dumbbell },
-  { href: "/workout", label: "Iniciar", icon: Play },
+  { href: "/workout", label: "Entrenar", icon: Play },
   { href: "/history", label: "Historial", icon: CalendarDays },
-  { href: "/medidas", label: "Medidas", icon: Scale },
+  { href: "/medidas", label: "Progreso", icon: Scale },
 ] as const
 
 function isActive(pathname: string, href: string) {
@@ -17,10 +17,10 @@ function isActive(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`)
 }
 
-export function AppNav() {
+export function AppNav({ activeId }: { activeId?: string }) {
   const pathname = usePathname()
 
-  if (pathname.startsWith("/auth")) return null
+  if (pathname.startsWith("/auth") || pathname.startsWith("/workout/")) return null
 
   return (
     <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-foreground/6 bg-background/95 backdrop-blur-md md:sticky md:top-0 md:bottom-auto">
@@ -33,8 +33,8 @@ export function AppNav() {
           return (
             <li key={item.href} className="flex-1 md:flex-none">
               <Link
-                href={item.href}
-                className={`flex flex-col items-center gap-0.5 rounded-2xl px-2 py-1.5 text-[11px] font-medium md:flex-row md:gap-2 md:rounded-full md:px-4 md:py-2 md:text-sm ${
+                href={accent && activeId ? `/workout/${activeId}` : item.href}
+                className={`flex flex-col items-center gap-0.5 rounded-2xl px-0 py-1.5 text-[10px] min-[370px]:text-[11px] font-medium md:flex-row md:gap-2 md:rounded-full md:px-4 md:py-2 md:text-sm ${
                   active || accent ? "text-foreground" : "text-muted-foreground"
                 }`}
               >
@@ -49,7 +49,7 @@ export function AppNav() {
                 >
                   <Icon className={accent ? "size-4 fill-current" : "size-4"} />
                 </span>
-                {item.label}
+                {accent && activeId ? "Continuar" : item.label}
               </Link>
             </li>
           )
