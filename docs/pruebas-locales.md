@@ -1,4 +1,4 @@
-# Pruebas de UpFit
+# Pruebas de upfit
 
 Abre Docker Desktop y ejecuta `npm run pruebas` desde el repositorio con las dependencias instaladas. El primer arranque descarga la CLI y las imágenes de Supabase. Las migraciones de `supabase/migrations` crean el esquema al inicializar la base.
 

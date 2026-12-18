@@ -1,6 +1,6 @@
-# Fitrapp
+# upfit
 
-Fitrapp es una PWA para anotar entrenamientos de gimnasio desde el celular. Se instala en la pantalla de inicio, se abre a pantalla completa y usa el icono de la app. Hay un solo usuario: la persona que entrena. No hay roles de instructor ni cuentas compartidas.
+upfit es una PWA para anotar entrenamientos de gimnasio desde el celular. Se instala en la pantalla de inicio, se abre a pantalla completa y usa el icono de la app. Hay un solo usuario: la persona que entrena. No hay roles de instructor ni cuentas compartidas.
 
 El fondo es blanco y el amarillo marca la acción principal de cada pantalla.
 
@@ -52,10 +52,11 @@ La app queda en `https://up-fit-eight.vercel.app/`.
 
 ## Instalarla como PWA
 
-Fitrapp incluye un manifiesto web y un service worker. El nombre de la app es Fitrapp y los iconos están en `public`:
+upfit incluye un manifiesto web y un service worker. El nombre de la app es upfit y los iconos están en `public`:
 
 - `favicon.svg`
 - `icon-192.png` y `icon-512.png`
+- `icon-maskable-512.png`
 - `apple-touch-icon.png`
 
 En el celular:

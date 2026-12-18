@@ -12,7 +12,7 @@ import { PublicRoutinesSection } from "@/features/routines/public-routines-secti
 
 function initials(nombre: string) {
   const parts = nombre.trim().split(/\s+/).filter(Boolean)
-  if (parts.length === 0) return "WT"
+  if (parts.length === 0) return "UF"
   if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase()
   return `${parts[0][0]}${parts[1][0]}`.toUpperCase()
 }

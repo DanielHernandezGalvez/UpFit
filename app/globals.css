@@ -48,7 +48,7 @@
 }
 
 /*
-  Tema Upfit — blanco + amarillo.
+  Tema upfit — blanco + amarillo.
   Para cambiar el tono del acento, ajusta --primary.
   --primary-foreground tiene que seguir contrastando con ese amarillo
   (texto casi negro sobre amarillo; no uses texto blanco aquí).

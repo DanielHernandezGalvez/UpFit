@@ -1,6 +1,6 @@
-# Documentación del código de Fitrapp
+# Documentación del código de upfit
 
-Fitrapp es una PWA de un solo usuario para anotar entrenamientos. Next.js pinta las pantallas. Supabase guarda los datos y aplica las reglas de acceso. No hay un API propio: las pantallas leen y escriben Postgres con la publishable key, y Row Level Security limita cada fila a su dueño.
+upfit es una PWA de un solo usuario para anotar entrenamientos. Next.js pinta las pantallas. Supabase guarda los datos y aplica las reglas de acceso. No hay un API propio: las pantallas leen y escriben Postgres con la publishable key, y Row Level Security limita cada fila a su dueño.
 
 ## Cómo está organizado
 
@@ -86,4 +86,4 @@ En cada push, `.github/workflows/test.yml` corre esas pruebas y `tsc --noEmit`.
 
 ## Qué no está
 
-Siguen pendientes las gráficas y reordenar ejercicios. El dominio .app, .fit o .fitness se compra aparte; la app ya se llama Fitrapp.
+Siguen pendientes las gráficas y reordenar ejercicios. El dominio .app, .fit o .fitness se compra aparte; la app ya se llama upfit.

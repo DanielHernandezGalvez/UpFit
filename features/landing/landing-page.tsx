@@ -1,3 +1,4 @@
+import { APP_NAME } from "@/lib/app-name"
 import { Brand } from "@/components/brand"
 import Link from "next/link"
 import {
@@ -297,7 +298,7 @@ export function LandingPage() {
               Instálala como una app de verdad
             </h2>
             <p className="mt-3 text-base leading-relaxed text-muted-foreground">
-              UpFit es una PWA: queda en tu pantalla de inicio, se abre sin la barra
+              {APP_NAME} es una PWA: queda en tu pantalla de inicio, se abre sin la barra
               del navegador y no necesitas tienda de apps.
             </p>
           </div>

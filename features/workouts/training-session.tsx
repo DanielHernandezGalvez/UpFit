@@ -1,5 +1,6 @@
 "use client"
 
+import { APP_NAME } from "@/lib/app-name"
 import { SessionTimer } from "./session-timer"
 import Link from "next/link"
 import { useState, type ComponentProps } from "react"
@@ -45,7 +46,7 @@ export function TrainingSession({ exercises, title, catalog, createdAt, ...extra
   return (
     <div className="flex flex-col gap-4 [overflow-wrap:anywhere]">
       <header className="flex flex-wrap items-center justify-between gap-2">
-        <Link href="/" aria-label="UpFit · Inicio"><Brand /></Link>
+        <Link href="/" aria-label={`${APP_NAME} · Inicio`}><Brand /></Link>
         <SessionTimer createdAt={createdAt} />
         {view !== "summary" && <Button variant="ghost" className="px-1 text-sm" onClick={() => show("summary")}>Finalizar</Button>}
       </header>

@@ -1,3 +1,4 @@
+import { APP_NAME } from "@/lib/app-name"
 import type { Metadata } from "next"
 
 import { AuthHeader } from "@/features/auth/auth-header"
@@ -23,7 +24,7 @@ export default async function LoginPage({
     <>
       <AuthHeader
         title="Entrar"
-        description={demo ? "Pulsa Entrar para probar UpFit con la cuenta de ejemplo." : "Usa el correo y la contraseña de tu cuenta."}
+        description={demo ? `Pulsa Entrar para probar ${APP_NAME} con la cuenta de ejemplo.` : "Usa el correo y la contraseña de tu cuenta."}
       />
       <LoginForm initialError={initialError} demo={demo ? { email: process.env.UPFIT_DEMO_EMAIL, password: process.env.UPFIT_DEMO_PASSWORD } : undefined} />
     </>

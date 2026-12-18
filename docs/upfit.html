@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="es-MX"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>UpFit · Prueba de entrenamiento</title>
+<title>upfit · Prueba de entrenamiento</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#e9eae6;color:#191a17;font:16px/1.4 system-ui,sans-serif;display:flex;justify-content:center;align-items:center;min-height:100dvh;gap:7vw;padding:30px}
 aside{max-width:300px}h1,h2,p{margin:0}h1{font-size:clamp(26px,6vw,32px);letter-spacing:-1.2px;line-height:1.12}h2{font-size:18px;letter-spacing:-.5px}aside h1{font-size:44px;margin:18px 0}aside p{margin:18px 0;color:#53554e}
@@ -19,7 +19,7 @@ footer{margin-top:auto;font-size:13px;color:#545a52;justify-content:center}aside
 @media(max-width:760px){aside{display:none}body{display:block;padding:0;background:#f8f9f6}main{width:100%;max-width:480px;margin:auto;min-height:100dvh;border-radius:0;box-shadow:none;padding:16px}}
 @media(max-width:359px){section{padding:11px}.line{grid-template-columns:46px 1fr 46px}.line label{grid-column:1/-1}}
 </style>
-<aside><strong>UpFit</strong><h1>Una serie a la vez.</h1><p>Prueba el registro con una mano. Ajusta el peso, guarda una serie y toca el resultado para corregirlo.</p><p>También puedes cambiar de ejercicio o terminar antes de completar la rutina.</p><button onclick="location.reload()">Reiniciar ejemplo</button></aside>
+<aside><strong>upfit</strong><h1>Una serie a la vez.</h1><p>Prueba el registro con una mano. Ajusta el peso, guarda una serie y toca el resultado para corregirlo.</p><p>También puedes cambiar de ejercicio o terminar antes de completar la rutina.</p><button onclick="location.reload()">Reiniciar ejemplo</button></aside>
 <main id="app"></main>
 <script>
 const app=document.querySelector('main'),names=['Press de banca con barra','Press inclinado con mancuernas','Extensión de tríceps por encima de la cabeza con cuerda'],last=[[42.5,10],[17.5,12],[12,15]]
@@ -30,7 +30,7 @@ function screen(html){
  window.scrollTo(0,0)
 }
 function home(){
- screen(`<header><strong>UpFit</strong><span class="sub">Solo en este teléfono</span></header>
+ screen(`<header><strong>upfit</strong><span class="sub">Solo en este teléfono</span></header>
  <h1>Hoy</h1><section class="dark"><small>Tu rutina · Empuje</small><h1>Pecho y tríceps</h1><p class="sub">3 ejercicios · ${total()} de 9 series</p><button class="primary" onclick="work(idx)">${total()?'Continuar':'Empezar'} entrenamiento →</button></section>
  <h2>Ejercicios</h2><section>${names.map((n,i)=>`<button class="entry" onclick="work(${i})"><b>${n}</b><span>${sets[i].length} de 3 ›</span></button>`).join('')}</section>
  <p class="sub">En el plan gratuito, si borras la app o pierdes el teléfono, puedes perder tu historial.</p>`)
@@ -58,9 +58,9 @@ function save(){
  const log=sets[idx];log[edit<0?log.length:edit]=[w,r];work(idx)
 }
 function summary(){
- screen(`<header><strong>UpFit</strong></header><h1>Resumen de sesión</h1><section class="dark"><small>Pecho y tríceps</small><h1>${total()} de 9 series</h1><p>${sets.flat().reduce((a,[w,r])=>a+w*r,0).toLocaleString('es-MX')} kg de volumen</p></section>
+ screen(`<header><strong>upfit</strong></header><h1>Resumen de sesión</h1><section class="dark"><small>Pecho y tríceps</small><h1>${total()} de 9 series</h1><p>${sets.flat().reduce((a,[w,r])=>a+w*r,0).toLocaleString('es-MX')} kg de volumen</p></section>
  <section>${names.map((n,i)=>`<div><b>${n}</b><span class="sub">${sets[i].length} de 3 series</span></div>`).join('')}</section>
- <button class="primary" onclick="screen('<strong>UpFit</strong><h1>Sesión terminada</h1><p>Completaste '+total()+' series.</p><button class=primary onclick=location.reload()>Reiniciar ejemplo</button>')">Confirmar y terminar</button>
+ <button class="primary" onclick="screen('<strong>upfit</strong><h1>Sesión terminada</h1><p>Completaste '+total()+' series.</p><button class=primary onclick=location.reload()>Reiniciar ejemplo</button>')">Confirmar y terminar</button>
  <button onclick="work(idx)">Volver a entrenar</button>`)
 }
 work(0)

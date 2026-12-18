@@ -1,5 +1,6 @@
 "use client"
 
+import { APP_NAME } from "@/lib/app-name"
 import { usePathname } from "next/navigation"
 
 import { useEffect, useState } from "react"
@@ -104,7 +105,7 @@ export function InstallPrompt() {
         className="mx-auto w-full max-w-md rounded-3xl border bg-card p-4 shadow-sm"
       >
         <h2 id="install-title" className="text-lg font-semibold">
-          Instala UpFit
+          Instala {APP_NAME}
         </h2>
         <p className="mt-1 text-base leading-relaxed text-muted-foreground">
           {ios

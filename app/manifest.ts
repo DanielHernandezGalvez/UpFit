@@ -1,9 +1,10 @@
+import { APP_NAME } from "@/lib/app-name"
 import type { MetadataRoute } from "next"
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "UpFit",
-    short_name: "UpFit",
+    name: APP_NAME,
+    short_name: APP_NAME,
     description: "Registra tus entrenamientos y sigue tu progreso en el gimnasio.",
     id: "/",
     start_url: "/",

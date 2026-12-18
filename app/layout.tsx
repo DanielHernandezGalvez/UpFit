@@ -1,3 +1,4 @@
+import { APP_NAME } from "@/lib/app-name"
 import { getActiveSession } from "@/features/workouts/active-session"
 import type { Metadata, Viewport } from "next"
 import { Poppins } from "next/font/google"
@@ -17,15 +18,15 @@ const poppins = Poppins({
 })
 
 export const metadata: Metadata = {
-  applicationName: "UpFit",
+  applicationName: APP_NAME,
   title: {
-    default: "UpFit",
-    template: "%s · UpFit",
+    default: APP_NAME,
+    template: `%s · ${APP_NAME}`,
   },
   description: "Registra tus entrenamientos y sigue tu progreso en el gym.",
   appleWebApp: {
     capable: true,
-    title: "UpFit",
+    title: APP_NAME,
     statusBarStyle: "default",
   },
   icons: {
@@ -55,7 +56,7 @@ export default async function RootLayout({
     return (
       <html lang="es" className={poppins.variable}>
         <body className="min-h-dvh bg-background font-sans text-foreground antialiased">
-          <div className="bg-foreground px-3 py-2 text-center text-xs text-white">UpFit · Pruebas · Solo en este dispositivo</div>
+          <div className="bg-foreground px-3 py-2 text-center text-xs text-white">{APP_NAME} · Pruebas · Solo en este dispositivo</div>
           {children}
         </body>
       </html>
@@ -73,9 +74,9 @@ export default async function RootLayout({
   return (
     <html lang="es" className={poppins.variable}>
       <body className="min-h-dvh bg-background font-sans text-foreground antialiased">
-        {process.env.NEXT_PUBLIC_UPFIT_PREVIEW === "1" && <div className="bg-primary text-center">UpFit · Pruebas</div>}
+        {process.env.NEXT_PUBLIC_UPFIT_PREVIEW === "1" && <div className="bg-primary text-center">{APP_NAME} · Pruebas</div>}
         {process.env.UPFIT_LOCAL === "1" && (
-          <div className="bg-foreground px-3 py-1 text-center text-xs text-white">UpFit · Pruebas locales · Datos de ejemplo</div>
+          <div className="bg-foreground px-3 py-1 text-center text-xs text-white">{APP_NAME} · Pruebas locales · Datos de ejemplo</div>
         )}
         {signedIn ? <AppNav activeId={(await getActiveSession())?.id} /> : null}
         {children}
