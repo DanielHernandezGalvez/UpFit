@@ -50,6 +50,16 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode
 }>) {
+  if (process.env.NEXT_PUBLIC_UPFIT_DEMO === "1") {
+    return (
+      <html lang="es" className={poppins.variable}>
+        <body className="min-h-dvh bg-background font-sans text-foreground antialiased">
+          <div className="bg-foreground px-3 py-2 text-center text-xs text-white">UpFit · Pruebas · Solo en este dispositivo</div>
+          {children}
+        </body>
+      </html>
+    )
+  }
   const supabase = await createClient()
   const {
     data: { session },
@@ -62,6 +72,7 @@ export default async function RootLayout({
   return (
     <html lang="es" className={poppins.variable}>
       <body className="min-h-dvh bg-background font-sans text-foreground antialiased">
+        {process.env.NEXT_PUBLIC_UPFIT_PREVIEW === "1" && <div className="bg-primary text-center">UpFit · Pruebas</div>}
         {process.env.UPFIT_LOCAL === "1" && (
           <div className="bg-foreground px-3 py-1 text-center text-xs text-white">UpFit · Pruebas locales · Datos de ejemplo</div>
         )}

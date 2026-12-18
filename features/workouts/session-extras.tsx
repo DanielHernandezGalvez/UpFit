@@ -4,7 +4,7 @@ import { useState } from "react"
 
 import { Button } from "@/components/ui/button"
 import { StepButton } from "@/components/step-button"
-import { finishWorkout, addCardio } from "@/features/workouts/actions"
+import { useWorkoutActions } from "./workout-actions"
 import { CARDIO_OPTIONS, type CardioOption } from "@/features/workouts/plan"
 
 export function SessionExtras({
@@ -14,6 +14,7 @@ export function SessionExtras({
   sessionId: string
   cardio: { id: string; tipo: string; minutos: number }[]
 }) {
+  const { finishWorkout, addCardio } = useWorkoutActions()
   const [cardioType, setCardioType] = useState<CardioOption>("Caminadora")
   const [cardioMinutes, setCardioMinutes] = useState(10)
   const [cardioOpen, setCardioOpen] = useState(false)

@@ -1,3 +1,4 @@
+import { PreviewWorkout } from "@/features/workouts/preview-workout"
 import { ActiveSession } from "@/features/workouts/active-session"
 import { Brand } from "@/components/brand"
 import { Suspense } from "react"
@@ -31,6 +32,7 @@ function HomeFallback() {
 }
 
 export default function HomePage() {
+  if (process.env.NEXT_PUBLIC_UPFIT_DEMO === "1") return <PreviewWorkout />
   return (
     <Suspense
       fallback={

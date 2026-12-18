@@ -35,6 +35,9 @@ const AUTH_ENTRY_PATHS = new Set([
 ])
 
 export async function updateSession(request: NextRequest) {
+  if (process.env.NEXT_PUBLIC_UPFIT_DEMO === "1") {
+    return request.nextUrl.pathname === "/" ? NextResponse.next() : NextResponse.redirect(new URL("/", request.url))
+  }
   if (request.nextUrl.pathname === "/auth/callback") {
     return NextResponse.next({ request })
   }

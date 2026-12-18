@@ -66,7 +66,7 @@ export function TrainingSession({ exercises, title, catalog, createdAt, ...extra
         <>
           {list}
           <Button size="touch" onClick={() => show("work")}>Continuar entrenamiento</Button>
-          <Link className="py-3 text-center" href="/routines">Mis rutinas</Link>
+          <Link className="py-3 text-center" href={process.env.NEXT_PUBLIC_UPFIT_DEMO === "1" ? "/" : "/routines"}>Mis rutinas</Link>
         </>
       ) : (
         <div className="grid items-start gap-6 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">

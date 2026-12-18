@@ -1,9 +1,10 @@
 "use client"
 
+import { useWorkoutActions } from "./workout-actions"
 import { useState, useTransition } from "react"
 import { Button } from "@/components/ui/button"
 import { StepButton } from "@/components/step-button"
-import { addSet, updateSet, swapExercise } from "./actions"
+import { swapExercise } from "./actions"
 import { suggestionForSet } from "./plan"
 import { parseSet, type SetValues } from "@/packages/core/training"
 
@@ -46,6 +47,7 @@ export function SavedSetEditor({ sessionId, exerciseId, numeroSerie, peso, repet
   exerciseId: string
   numeroSerie: number
 }) {
+  const { updateSet } = useWorkoutActions()
   const [editing, setEditing] = useState(false)
   const [weight, setWeight] = useState(String(peso))
   const [reps, setReps] = useState(String(repeticiones))
@@ -100,6 +102,7 @@ export function ExerciseLogger({ sessionId, exercise, catalog, advance, last }: 
   advance: () => void
   last: boolean
 }) {
+  const { addSet } = useWorkoutActions()
   const { id: exerciseId, sets, previousSets, seriesObjetivo } = exercise
   const initial = sets.at(-1) ?? suggestionForSet(previousSets, sets.length)
   const [weight, setWeight] = useState(String(initial?.peso ?? 20))

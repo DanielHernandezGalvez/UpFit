@@ -17,7 +17,7 @@ async function getOrigin() {
     host: headerStore.get("host"),
     forwardedProto: headerStore.get("x-forwarded-proto"),
     siteUrl: process.env.NEXT_PUBLIC_SITE_URL,
-    vercelProductionHost: process.env.VERCEL_PROJECT_PRODUCTION_URL,
+    vercelProductionHost: process.env.NEXT_PUBLIC_UPFIT_PREVIEW === "1" ? null : process.env.VERCEL_PROJECT_PRODUCTION_URL,
   })
 }
 
